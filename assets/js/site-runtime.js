@@ -2452,7 +2452,7 @@ const FOOTER_TERMS_HTML = `
   <p>O conteúdo e o funcionamento do site podem mudar a qualquer momento, sem aviso prévio, conforme a guilda achar necessário.</p>
   <p>Dúvidas sobre estes termos podem ser tiradas com a administração da guilda no Discord.</p>
 `;
-const CURRENT_CHANGELOG_VERSION = 140;
+const CURRENT_CHANGELOG_VERSION = 141;
 // [v106] FOOTER_CHANGELOG_HTML (v90) e FOOTER_MODAL_CONTENT removidos:
 // o HTML v90 era injetado e imediatamente sobrescrito por
 // renderChangelogTimeline(), que usa CHANGELOG_DATA. Código morto.
@@ -2525,20 +2525,42 @@ document.getElementById('anniversaryBannerClose')?.addEventListener('click', ()=
 });
 updateAnniversaryBanner();
 
+function calcularPascoa(y){
+  var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4,
+      f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+      h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+      l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+      mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(y, mo - 1, da);
+}
+
 function getActiveSeasonalTheme(){
   const today = new Date();
-  const m = today.getMonth();
-  const d = today.getDate();
-  if(m === GUILD_FOUNDING_DATE.getMonth() && d === GUILD_FOUNDING_DATE.getDate()) return 'anniversary';
-  if(m === 9 && d >= 25 && d <= 31) return 'halloween';
-  if(m === 11 && d >= 20 && d <= 26) return 'christmas';
+  const y = today.getFullYear(), m = today.getMonth() + 1, d = today.getDate();
+  const easter = calcularPascoa(y);
+  const dayMs = 864e5;
+  const todayMs = new Date(y, m - 1, d).getTime();
+  const easterMs = easter.getTime();
+
+  if(m === GUILD_FOUNDING_DATE.getMonth() + 1 && d === GUILD_FOUNDING_DATE.getDate()) return 'anniversary';
+  if(todayMs >= easterMs - 51 * dayMs && todayMs <= easterMs - 46 * dayMs) return 'carnaval';
+  if(todayMs >= easterMs - 7 * dayMs && todayMs <= easterMs + dayMs) return 'pascoa';
+  if((m === 10 && d >= 20) || (m === 11 && d === 1)) return 'halloween';
+  if(m === 12 && d >= 5 && d <= 26) return 'natal';
+  if((m === 12 && d >= 27) || (m === 1 && d <= 3)) return 'anonovo';
+  if(m === 6 && d >= 5 && d <= 12) return 'namorados';
+  if((m === 6 && d >= 13) || (m === 7 && d === 1)) return 'junina';
   return null;
 }
+
 function applySeasonalTheme(){
   const theme = getActiveSeasonalTheme();
   if(theme){ document.body.dataset.season = theme; } else { delete document.body.dataset.season; }
   const badge = document.getElementById('seasonalBadge');
-  const icons = { anniversary:'🎉', halloween:'🎃', christmas:'🎄' };
+  const icons = {
+    anniversary:'🎉', halloween:'🎃', natal:'🎄', anonovo:'🎆',
+    carnaval:'🎭', pascoa:'🐰', namorados:'💘', junina:'🎈'
+  };
   if(badge) badge.textContent = theme ? icons[theme] : '';
 
   let fxBox = document.querySelector('.seasonal-fx');
@@ -2549,13 +2571,18 @@ function applySeasonalTheme(){
     document.body.appendChild(fxBox);
   }
   fxBox.replaceChildren();
-  const particlesByTheme = {
-    anniversary: ['🎉', '🎂', '✨'],
-    halloween: ['🦇', '🎃', '👻', '🕸️'],
-    christmas: ['❄️', '⭐', '🎁']
+  const emojis = {
+    anniversary:['🎉', '🎂', '✨'],
+    halloween:['🦇', '🎃', '👻', '🕸️'],
+    natal:['❄️', '❄️', '⭐', '🎁'],
+    anonovo:['✨', '🎇', '🥂', '⭐'],
+    carnaval:['🎊', '🎭', '🎉', '🪇'],
+    pascoa:['🥚', '🐰', '🌷', '🐣'],
+    namorados:['💖', '💘', '💕', '🌹'],
+    junina:['🎈', '🌽', '🔥', '🪅']
   };
-  const particles = particlesByTheme[theme];
-  if(particles && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const particles = emojis[theme];
+  if(particles){
     for(let i = 0; i < 25; i++){
       const particle = document.createElement('span');
       particle.textContent = particles[i % particles.length];
@@ -2568,6 +2595,19 @@ function applySeasonalTheme(){
   }
 }
 applySeasonalTheme();
+function scheduleSeasonalRefreshAtMidnight(){
+  const now = new Date();
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 100);
+  window.setTimeout(()=>{
+    applySeasonalTheme();
+    updateAnniversaryBanner();
+    if(getActiveSeasonalTheme() !== 'anniversary'){
+      try{ sessionStorage.removeItem(ANNIVERSARY_DISMISS_KEY); }catch{}
+    }
+    scheduleSeasonalRefreshAtMidnight();
+  }, Math.max(1000, midnight.getTime() - now.getTime()));
+}
+scheduleSeasonalRefreshAtMidnight();
 
 function hideFooterModal(modal, restoreFocus=true){
   if(!modal) return;
@@ -2904,6 +2944,20 @@ Object.assign(ROOT_ITEM_ICONS, {
 // =====================================================================
 
 const CHANGELOG_DATA = [
+  {
+    version: 141, date: '2026-12-04', tag: 'site',
+    added: [
+      'Temas sazonais restaurados para aniversário, Halloween, Natal, Ano Novo, Carnaval, Páscoa, Dia dos Namorados e Festa Junina, com paletas próprias e chuva de emojis'
+    ],
+    changed: [
+      'O tema de Natal agora começa em 5 de dezembro',
+      'Os temas sazonais atualizam à meia-noite e voltam ao visual normal fora das datas comemorativas'
+    ],
+    fixed: [
+      'Removido o brilho dourado extra da navegação',
+      'Aviso de aniversário centralizado novamente na página inicial'
+    ]
+  },
   {
     version: 140, date: '2026-10-21', tag: 'site',
     added: [
