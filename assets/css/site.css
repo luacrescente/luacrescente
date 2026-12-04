@@ -3054,3 +3054,85 @@ body[data-page="receitas"] {
     transition: none;
   }
 }
+
+/* Tema comemorativo do aniversário da guilda. */
+.anniversary-banner[hidden] { display: none; }
+.anniversary-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  width: min(1180px, calc(100% - 40px));
+  margin: 18px auto 0;
+  padding: 13px 48px;
+  border: 1px solid rgba(255, 215, 128, .4);
+  border-radius: 14px;
+  background: linear-gradient(110deg, rgba(118, 72, 35, .42), rgba(231, 201, 138, .16), rgba(82, 48, 91, .38));
+  color: #ffe7ad;
+  text-align: center;
+  font-weight: 700;
+  box-shadow: 0 10px 34px rgba(231, 169, 78, .12), inset 0 1px rgba(255, 255, 255, .08);
+}
+.anniversary-banner-icon { font-size: 20px; }
+.anniversary-banner button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+.anniversary-banner button:hover,
+.anniversary-banner button:focus-visible { background: rgba(255, 255, 255, .1); }
+.seasonal-badge:empty { display: none; }
+.seasonal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  font-size: 17px;
+  vertical-align: middle;
+}
+body[data-season="anniversary"] .site-nav {
+  border-bottom-color: rgba(255, 215, 128, .3);
+  box-shadow: 0 5px 26px rgba(231, 169, 78, .08);
+}
+body[data-season="anniversary"] .home-hero-new {
+  background: radial-gradient(ellipse at 50% 0, rgba(238, 179, 88, .14), transparent 68%);
+}
+body[data-season="anniversary"] .home-eyebrow { color: #f2cf82; }
+body[data-season="anniversary"] .bento-card {
+  border-color: rgba(231, 201, 138, .13);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .12), 0 0 24px rgba(231, 169, 78, .035);
+}
+body[data-season="anniversary"] {
+  --bg: #110d19;
+  --panel: #1b1425;
+  --panel-2: #261b32;
+  --border: rgba(231, 201, 138, .18);
+  --gold: #f0c46c;
+  --text: #fff8ed;
+  --text-dim: #c2afc9;
+}
+body[data-season="halloween"] {
+  --bg: #120a14; --panel: #201024; --panel-2: #2c1632; --border: #4a2a50;
+  --gold: #ff8c1a; --text: #f6eefa; --text-dim: #b79cc2;
+}
+body[data-season="christmas"] {
+  --bg: #0a1410; --panel: #10241b; --panel-2: #183427; --border: #2f5a43;
+  --gold: #f1c453; --text: #f2f8f3; --text-dim: #9fc2ad;
+}
+.seasonal-fx { position: fixed; inset: 0; z-index: 90; overflow: hidden; pointer-events: none; }
+.seasonal-fx span { position: absolute; top: -10%; opacity: .85; animation: seasonal-fall linear infinite; }
+@keyframes seasonal-fall { to { transform: translateY(110vh) rotate(360deg); } }
+@media (max-width: 600px) {
+  .anniversary-banner { width: calc(100% - 24px); margin-top: 12px; padding: 12px 42px 12px 14px; gap: 8px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .seasonal-fx { display: none; } }
