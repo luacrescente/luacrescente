@@ -3055,30 +3055,53 @@ body[data-page="receitas"] {
   }
 }
 
-/* Tema comemorativo do aniversário da guilda. */
+body[data-season="halloween"] {
+  --bg: #120a14; --panel: #201024; --panel-2: #2c1632; --border: #4a2a50;
+  --gold: #ff8c1a; --text: #f6eefa; --text-dim: #b79cc2;
+}
+body[data-season="natal"] {
+  --bg: #0a1410; --panel: #10241b; --panel-2: #183427; --border: #2f5a43;
+  --gold: #f1c453; --text: #f2f8f3; --text-dim: #9fc2ad;
+}
+body[data-season="anonovo"] {
+  --bg: #080813; --panel: #12122a; --panel-2: #1a1a3a; --border: #33336a;
+  --gold: #f5d76e; --text: #f6f6ff; --text-dim: #a3a8d0;
+}
+body[data-season="carnaval"] {
+  --bg: #12082a; --panel: #201046; --panel-2: #2c1860; --border: #5a2f9a;
+  --gold: #ff2e93; --text: #fbf3ff; --text-dim: #c0a6e6;
+}
+body[data-season="pascoa"] {
+  --bg: #17121f; --panel: #251c36; --panel-2: #30244a; --border: #54407a;
+  --gold: #ffb3d9; --text: #fbf4ff; --text-dim: #bfa9d8;
+}
+body[data-season="namorados"] {
+  --bg: #190a13; --panel: #2a1220; --panel-2: #381830; --border: #6a2e55;
+  --gold: #ff5d8f; --text: #fff3f7; --text-dim: #d6a5ba;
+}
+body[data-season="junina"] {
+  --bg: #1a0f08; --panel: #2c1a0e; --panel-2: #3a2414; --border: #6a4424;
+  --gold: #ffb703; --text: #fff6ea; --text-dim: #cfae8c;
+}
+/* Aviso de aniversário: centralizado, sem sombra para preservar o fundo. */
 .anniversary-banner[hidden] { display: none; }
 .anniversary-banner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+  display: block;
   position: relative;
   width: min(1180px, calc(100% - 40px));
   margin: 18px auto 0;
-  padding: 13px 48px;
   border: 1px solid rgba(255, 215, 128, .4);
   border-radius: 14px;
   background: linear-gradient(110deg, rgba(118, 72, 35, .42), rgba(231, 201, 138, .16), rgba(82, 48, 91, .38));
   color: #ffe7ad;
   text-align: center;
   font-weight: 700;
-  box-shadow: 0 10px 34px rgba(231, 169, 78, .12), inset 0 1px rgba(255, 255, 255, .08);
 }
-.anniversary-banner-icon { font-size: 20px; }
-.anniversary-banner button {
+.anniversary-banner-inner { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 48px; }
+.anniversary-banner-close {
   position: absolute;
-  right: 10px;
   top: 50%;
+  right: 10px;
   transform: translateY(-50%);
   width: 32px;
   height: 32px;
@@ -3089,50 +3112,9 @@ body[data-page="receitas"] {
   font-size: 24px;
   cursor: pointer;
 }
-.anniversary-banner button:hover,
-.anniversary-banner button:focus-visible { background: rgba(255, 255, 255, .1); }
-.seasonal-badge:empty { display: none; }
-.seasonal-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 8px;
-  font-size: 17px;
-  vertical-align: middle;
-}
-body[data-season="anniversary"] .site-nav {
-  border-bottom-color: rgba(255, 215, 128, .3);
-  box-shadow: 0 5px 26px rgba(231, 169, 78, .08);
-}
-body[data-season="anniversary"] .home-hero-new {
-  background: radial-gradient(ellipse at 50% 0, rgba(238, 179, 88, .14), transparent 68%);
-}
-body[data-season="anniversary"] .home-eyebrow { color: #f2cf82; }
-body[data-season="anniversary"] .bento-card {
-  border-color: rgba(231, 201, 138, .13);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, .12), 0 0 24px rgba(231, 169, 78, .035);
-}
-body[data-season="anniversary"] {
-  --bg: #110d19;
-  --panel: #1b1425;
-  --panel-2: #261b32;
-  --border: rgba(231, 201, 138, .18);
-  --gold: #f0c46c;
-  --text: #fff8ed;
-  --text-dim: #c2afc9;
-}
-body[data-season="halloween"] {
-  --bg: #120a14; --panel: #201024; --panel-2: #2c1632; --border: #4a2a50;
-  --gold: #ff8c1a; --text: #f6eefa; --text-dim: #b79cc2;
-}
-body[data-season="christmas"] {
-  --bg: #0a1410; --panel: #10241b; --panel-2: #183427; --border: #2f5a43;
-  --gold: #f1c453; --text: #f2f8f3; --text-dim: #9fc2ad;
-}
-.seasonal-fx { position: fixed; inset: 0; z-index: 90; overflow: hidden; pointer-events: none; }
+.anniversary-banner-close:hover,
+.anniversary-banner-close:focus-visible { background: rgba(255, 255, 255, .1); }
+.seasonal-fx { position: fixed; inset: 0; z-index: 10; overflow: hidden; pointer-events: none; }
 .seasonal-fx span { position: absolute; top: -10%; opacity: .85; animation: seasonal-fall linear infinite; }
 @keyframes seasonal-fall { to { transform: translateY(110vh) rotate(360deg); } }
-@media (max-width: 600px) {
-  .anniversary-banner { width: calc(100% - 24px); margin-top: 12px; padding: 12px 42px 12px 14px; gap: 8px; font-size: 13px; }
-}
-@media (prefers-reduced-motion: reduce) { .seasonal-fx { display: none; } }
+@media (max-width: 600px) { .anniversary-banner { width: calc(100% - 24px); margin-top: 12px; } .anniversary-banner-inner { padding: 10px 42px 10px 14px; font-size: 13px; } }
