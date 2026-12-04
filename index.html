@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="/assets/css/site.css?v=136">
+  <link rel="stylesheet" href="/assets/css/site.css?v=137">
   <link rel="stylesheet" href="/assets/css/coupons.css?v=1">
 </head>
 <body data-page="home">
@@ -37,6 +37,7 @@
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
       </svg>
       <span class="brand-name">Lua Crescente</span>
+      <span class="seasonal-badge" id="seasonalBadge" aria-hidden="true"></span>
     </a>
     
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
@@ -74,6 +75,12 @@
       </div>
     </div>
   </nav>
+
+  <aside class="anniversary-banner" id="anniversaryBanner" hidden role="status" aria-live="polite">
+    <span class="anniversary-banner-icon" aria-hidden="true">🎉</span>
+    <span id="anniversaryBannerText">🎉 Hoje é o aniversário da Lua Crescente! 🎂</span>
+    <button type="button" id="anniversaryBannerClose" aria-label="Fechar aviso de aniversário">×</button>
+  </aside>
 
   <!-- ==================== HERO & BUSCA ==================== -->
   <section class="home-hero-new">
@@ -349,7 +356,7 @@
   <script src="/assets/js/ui-translations.js?v=133"></script>
   <script src="/assets/js/recipe-metadata.js?v=110"></script>
   
-  <script src="/assets/js/site-runtime.js?v=105"></script>
+  <script src="/assets/js/site-runtime.js?v=106"></script>
   <script src="/assets/js/bdo-events.js?v=131"></script>
   <script src="/assets/js/boss-timer.js?v=110"></script>
   <script src="/assets/js/guild-boss-timer.js?v=105"></script>
