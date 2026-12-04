@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="/assets/css/site.css?v=137">
+  <link rel="stylesheet" href="/assets/css/site.css?v=149">
   <link rel="stylesheet" href="/assets/css/coupons.css?v=1">
 </head>
 <body data-page="home">
@@ -76,11 +76,12 @@
     </div>
   </nav>
 
-  <aside class="anniversary-banner" id="anniversaryBanner" hidden role="status" aria-live="polite">
-    <span class="anniversary-banner-icon" aria-hidden="true">🎉</span>
-    <span id="anniversaryBannerText">🎉 Hoje é o aniversário da Lua Crescente! 🎂</span>
-    <button type="button" id="anniversaryBannerClose" aria-label="Fechar aviso de aniversário">×</button>
-  </aside>
+  <div class="anniversary-banner" id="anniversaryBanner" role="region" aria-label="Aviso de aniversário da guilda" hidden>
+    <div class="anniversary-banner-inner">
+      <span class="anniversary-banner-text" id="anniversaryBannerText"></span>
+      <button type="button" class="anniversary-banner-close" id="anniversaryBannerClose" aria-label="Fechar aviso">&times;</button>
+    </div>
+  </div>
 
   <!-- ==================== HERO & BUSCA ==================== -->
   <section class="home-hero-new">
@@ -356,7 +357,7 @@
   <script src="/assets/js/ui-translations.js?v=133"></script>
   <script src="/assets/js/recipe-metadata.js?v=110"></script>
   
-  <script src="/assets/js/site-runtime.js?v=106"></script>
+  <script src="/assets/js/site-runtime.js?v=149"></script>
   <script src="/assets/js/bdo-events.js?v=131"></script>
   <script src="/assets/js/boss-timer.js?v=110"></script>
   <script src="/assets/js/guild-boss-timer.js?v=105"></script>
