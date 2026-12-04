@@ -2538,9 +2538,34 @@ function applySeasonalTheme(){
   const theme = getActiveSeasonalTheme();
   if(theme){ document.body.dataset.season = theme; } else { delete document.body.dataset.season; }
   const badge = document.getElementById('seasonalBadge');
-  if(!badge) return;
   const icons = { anniversary:'🎉', halloween:'🎃', christmas:'🎄' };
-  badge.textContent = theme ? icons[theme] : '';
+  if(badge) badge.textContent = theme ? icons[theme] : '';
+
+  let fxBox = document.querySelector('.seasonal-fx');
+  if(!fxBox){
+    fxBox = document.createElement('div');
+    fxBox.className = 'seasonal-fx';
+    fxBox.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(fxBox);
+  }
+  fxBox.replaceChildren();
+  const particlesByTheme = {
+    anniversary: ['🎉', '🎂', '✨'],
+    halloween: ['🦇', '🎃', '👻', '🕸️'],
+    christmas: ['❄️', '⭐', '🎁']
+  };
+  const particles = particlesByTheme[theme];
+  if(particles && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    for(let i = 0; i < 25; i++){
+      const particle = document.createElement('span');
+      particle.textContent = particles[i % particles.length];
+      particle.style.left = `${Math.random() * 100}%`;
+      particle.style.fontSize = `${14 + Math.random() * 18}px`;
+      particle.style.animationDuration = `${9 + Math.random() * 12}s`;
+      particle.style.animationDelay = `${-Math.random() * 16}s`;
+      fxBox.appendChild(particle);
+    }
+  }
 }
 applySeasonalTheme();
 
